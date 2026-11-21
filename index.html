@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243a">
 <title>HB+ Maintenance</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123c70 0,#071a35 42%,#041126 100%);color:#f5f9ff;font-family:Arial,sans-serif;min-height:100vh}
@@ -14,40 +16,12 @@ header .small{color:#a9c7e8}
 .header-title{min-width:0}
 .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .menu-dot{flex:0 0 46px;width:46px;height:46px;border-radius:50%;padding:0;margin:0;background:linear-gradient(145deg,#087df0,#0753bc);color:white;font-size:23px;line-height:1;box-shadow:0 0 18px #0785ff55}
-.menu-dot:focus-visible{outline:3px solid white;outline-offset:3px}
 .bell-wrap{position:relative}
 .bell-button{position:relative;width:46px;height:46px;border-radius:50%;padding:0;margin:0;background:#122d50;color:#fff;border:1px solid #41658e;font-size:22px;box-shadow:0 0 0 3px #55b5ff18}
 .bell-count{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#ff3156;color:#fff;font-size:11px;line-height:19px;text-align:center;border:2px solid #10243a}
 
-.notification-panel{
- position:fixed;
- top:74px;
- left:12px;
- right:12px;
- width:auto;
- max-width:390px;
- margin-left:auto;
- max-height:70vh;
- overflow:auto;
- background:linear-gradient(160deg,#102b52,#091d3b);
- border:1px solid #355d88;
- border-radius:18px;
- padding:16px;
- z-index:1100;
- box-shadow:0 16px 38px rgba(0,0,0,.65)
-}
-.notification-panel::before{
- content:"";
- position:absolute;
- top:-8px;
- right:62px;
- width:14px;
- height:14px;
- background:#102b52;
- border-left:1px solid #355d88;
- border-top:1px solid #355d88;
- transform:rotate(45deg)
-}
+.notification-panel{position:fixed;top:74px;left:12px;right:12px;width:auto;max-width:390px;margin-left:auto;max-height:70vh;overflow:auto;background:linear-gradient(160deg,#102b52,#091d3b);border:1px solid #355d88;border-radius:18px;padding:16px;z-index:1100;box-shadow:0 16px 38px rgba(0,0,0,.65)}
+.notification-panel::before{content:"";position:absolute;top:-8px;right:62px;width:14px;height:14px;background:#102b52;border-left:1px solid #355d88;border-top:1px solid #355d88;transform:rotate(45deg)}
 .notification-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .notification-head h3{margin:0;color:#55b5ff;font-size:18px}
 .notification-head button{margin:0;padding:9px 14px;border-radius:12px;font-size:13px}
@@ -57,12 +31,13 @@ header .small{color:#a9c7e8}
 .notification-empty{color:#c5d8ec;font-size:14px;text-align:center;padding:14px 10px}
 
 .drawer-backdrop{position:fixed;inset:0;background:#0009;z-index:1000}
-.drawer{position:fixed;top:0;right:0;left:auto;height:100vh;height:100dvh;width:min(88vw,430px);overflow-y:auto;background:linear-gradient(180deg,#102e55,#06172f);border-left:1px solid #345a83;border-right:0;padding:18px;z-index:1001;box-shadow:-12px 0 35px #0009}
+.drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(88vw,430px);overflow-y:auto;background:linear-gradient(180deg,#102e55,#06172f);border-left:1px solid #345a83;padding:18px;z-index:1001;box-shadow:-12px 0 35px #0009}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .drawer-head h2{margin:0}
 .drawer-section{background:#0a2040;border:1px solid #294b72;border-radius:14px;padding:13px;margin:12px 0}
 .drawer-section h3{margin:0 0 12px;color:#55b5ff;font-size:16px}
 .drawer .status{overflow-wrap:anywhere}
+
 main{max-width:1050px;margin:auto;padding:18px 14px 28px}
 .card,.dashboard-panel{background:linear-gradient(145deg,rgba(18,43,78,.96),rgba(8,25,50,.98));border:1px solid #2a4b75;border-radius:19px;padding:15px;margin-bottom:14px;box-shadow:0 12px 32px #0003}
 #dashboardCard{padding:19px;background:linear-gradient(145deg,#102c51,#071b36);overflow:hidden;position:relative}
@@ -76,7 +51,7 @@ button{border:0;border-radius:11px;padding:12px 16px;margin:7px 5px 0 0;backgrou
 button.green{background:linear-gradient(135deg,#08c985,#079b6d);color:white}
 button.red{background:linear-gradient(135deg,#f12d4e,#b90d32);color:white}
 button.gray{background:#19385d;color:#eaf5ff;border:1px solid #36577c}
-button:disabled{opacity:.4;cursor:not-allowed}
+button:disabled{opacity:.55;cursor:not-allowed}
 .hidden{display:none!important}
 .small{font-size:13px;color:#a9bbcd}
 .status{background:#0c1b2b;padding:10px;border-radius:8px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -85,20 +60,15 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}
 .stat-box{background:linear-gradient(150deg,#143963,#0b2445);border:1px solid #2d5a8b;border-radius:15px;padding:15px;min-width:0;box-shadow:inset 0 1px #ffffff0c}
 .stat-box.interactive{cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%;margin:0}
-.stat-box.interactive:hover,.stat-box.interactive:focus-visible{background:#142b42;border-color:#55b5ff;outline:2px solid #55b5ff}
 .stat-number{font-size:29px;font-weight:bold;color:#54c7ff}
 .stat-label{font-size:13px;color:#d1e4f8;margin-top:5px}
-.stat-box:nth-child(3n+1) .stat-number{color:#45baff}
-.stat-box:nth-child(3n+2) .stat-number{color:#35e5a1}
-.stat-box:nth-child(3n) .stat-number{color:#ffbd4a}
 .history-item{background:#0c1b2b;border:1px solid #29435d;border-radius:9px;padding:12px;margin:9px 0}
 .history-item strong{display:block;color:#55b5ff}
 .dashboard-panel{min-width:0;margin-top:12px}
 .machine-park-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .machine-park-head h3{margin:4px 0}
 .machine-park-count{font-size:12px;color:#a9bbcd;margin:7px 0}
-.park-machine{display:block;width:100%;text-align:left;color:white;background:linear-gradient(145deg,#12345d,#0b2241);border:1px solid #315987;border-radius:14px;padding:13px;margin:7px 0;transition:transform .18s,border-color .18s}
-.park-machine:active{transform:scale(.99)}
+.park-machine{display:block;width:100%;text-align:left;color:white;background:linear-gradient(145deg,#12345d,#0b2241);border:1px solid #315987;border-radius:14px;padding:13px;margin:7px 0}
 .park-machine strong{display:block;color:#f3f8ff;font-size:17px}
 .park-machine span{display:block;color:#b5c5d5;font-size:12px;margin-top:5px}
 .recent-row{padding:9px 0;border-bottom:1px solid #29435d}
@@ -106,13 +76,27 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .recent-row strong{display:block;font-size:13px;color:#eaf4fc}
 .recent-row span{display:block;font-size:12px;color:#a9bbcd;margin-top:4px}
 
-/* Boutons de choix d'entretien par machine */
 .maintenance-selector{margin:14px 0}
 .maintenance-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.freq-btn{margin:0;padding:11px 14px;border-radius:12px;background:#10294b;color:#d6e8fb;border:1px solid #355b86;font-size:14px;font-weight:bold;box-shadow:none;transition:background .15s,border-color .15s,transform .12s}
-.freq-btn:hover{border-color:#55b5ff;color:#fff}
-.freq-btn.active{background:linear-gradient(135deg,#08c985,#079b6d);border-color:#35e5a1;color:#fff;box-shadow:0 4px 14px rgba(8,201,133,.3)}
+.freq-btn{margin:0;padding:11px 14px;border-radius:12px;background:#10294b;color:#d6e8fb;border:1px solid #355b86;font-size:14px;font-weight:bold;box-shadow:none}
+.freq-btn.active{background:linear-gradient(135deg,#08c985,#079b6d);border-color:#35e5a1;color:#fff}
 .selected-freq-banner{margin-top:10px;padding:10px 12px;border-radius:11px;background:#081a34;border:1px solid #29496f;font-size:13px;color:#c5d9ef}
+
+.task-section{margin:14px 0;background:#081a34;border:1px solid #29496f;border-radius:15px;padding:13px}
+.task-section h3{margin:4px 0 8px}
+.task-section-info{font-size:12px;color:#a9bbcd;margin-bottom:10px}
+.task-row{display:flex;align-items:flex-start;gap:11px;background:#102746;border:1px solid #29496f;border-radius:11px;padding:12px;margin:8px 0}
+.task-row.completed{border-color:#087f62;background:#0c302e}
+.task-check{width:23px;height:23px;min-width:23px;margin:1px 0 0;accent-color:#08c985;cursor:pointer}
+.task-check:disabled{cursor:default;opacity:1}
+.task-content{min-width:0;flex:1}
+.task-number{color:#55b5ff;font-size:12px;font-weight:bold;margin-bottom:4px}
+.task-name{font-size:14px;line-height:1.45;color:#f2f7ff}
+.task-spec{font-size:12px;color:#ffce76;margin-top:5px}
+.task-done{font-size:11px;color:#50e5ae;margin-top:6px}
+.task-progress{font-size:13px;color:#c5d9ef;margin:8px 0}
+.task-empty{color:#c5d9ef;font-size:13px;padding:12px;text-align:center}
+.save-message{font-size:12px;color:#50e5ae;margin-top:5px}
 
 .app-footer{display:flex;justify-content:center;align-items:center;padding:18px 12px 22px;margin:12px auto 4px;text-align:center}
 .app-footer span{position:relative;display:inline-block;padding:0 18px 9px;color:#ff70bd;font-family:"Segoe Script","Brush Script MT",cursive;font-size:21px;font-style:italic;font-weight:600;letter-spacing:1.2px;text-shadow:0 0 16px #ff3b9b88}
@@ -123,9 +107,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:420px){header{padding:11px}main{padding:12px 10px}.card{padding:13px}.stat-box{padding:12px}.stat-number{font-size:25px}.freq-btn{flex:1 1 calc(50% - 8px);text-align:center}}
 </style>
 </head>
+
 <body>
 <header>
- <div class="header-title"><h1>⚙ HB+ Maintenance</h1><div class="small">Maintenance industrielle · Fiabilité · Performance · Sécurité</div></div>
+ <div class="header-title">
+  <h1>⚙ HB+ Maintenance</h1>
+  <div class="small">Maintenance industrielle · Fiabilité · Performance · Sécurité</div>
+ </div>
  <div class="header-actions hidden" id="headerActions">
   <div class="bell-wrap">
    <button id="notificationButton" class="bell-button" type="button" aria-label="Notifications" aria-expanded="false">🔔<span id="notificationCount" class="bell-count hidden">0</span></button>
@@ -137,18 +125,30 @@ button:disabled{opacity:.4;cursor:not-allowed}
   <button id="menuButton" class="menu-dot" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
  </div>
 </header>
+
 <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
 <aside id="appDrawer" class="drawer hidden" aria-label="Menu et informations">
  <div class="drawer-head"><h2>Menu</h2><button id="closeDrawerBtn" class="gray" type="button">Fermer ✕</button></div>
- <section class="drawer-section"><h3>Profil utilisateur</h3><div id="profile" class="status">Chargement...</div><button id="logoutBtn" class="gray">Déconnexion</button></section>
- <section class="drawer-section"><h3>Dernières interventions validées</h3><div id="recentActivity" class="small">Chargement...</div></section>
+ <section class="drawer-section">
+  <h3>Profil utilisateur</h3>
+  <div id="profile" class="status">Chargement...</div>
+  <button id="logoutBtn" class="gray">Déconnexion</button>
+ </section>
+ <section class="drawer-section">
+  <h3>Dernières interventions validées</h3>
+  <div id="recentActivity" class="small">Chargement...</div>
+ </section>
 </aside>
+
 <main>
  <section id="login" class="card">
-  <h2>Connexion</h2><label>E-mail</label><input id="email" type="email" autocomplete="username">
+  <h2>Connexion</h2>
+  <label>E-mail</label><input id="email" type="email" autocomplete="username">
   <label>Mot de passe</label><input id="password" type="password" autocomplete="current-password">
-  <button id="loginBtn">Se connecter</button><div id="loginMsg" class="status">Veuillez vous connecter.</div>
+  <button id="loginBtn">Se connecter</button>
+  <div id="loginMsg" class="status">Veuillez vous connecter.</div>
  </section>
+
  <section id="app" class="hidden">
   <div id="dashboardCard" class="card">
    <div class="machine-park-head">
@@ -157,9 +157,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
    </div>
    <div id="dashboardStats" class="stats-grid">Chargement...</div>
    <div id="dashboardDetails" class="dashboard-panel hidden"></div>
-   <div class="small">Progression globale de la maintenance</div><div class="progress"><div id="globalProgressBar" class="progress-bar"></div></div>
-   <div id="globalProgressText" class="small">Aucune opération programmée.</div>
+   <div class="small">Progression globale de la maintenance</div>
+   <div class="progress"><div id="globalProgressBar" class="progress-bar"></div></div>
+   <div id="globalProgressText" class="small">Chargement...</div>
   </div>
+
   <div id="machinesListCard" class="card hidden">
    <div class="machine-park-head">
     <h2>Toutes les machines</h2>
@@ -168,9 +170,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
    <div id="machineParkCount" class="machine-park-count"></div>
    <div id="dashboardMachines">Chargement des machines...</div>
   </div>
+
   <div id="machineDetail" class="card hidden">
    <button id="backBtn" class="gray">← Retour au tableau de bord</button>
-   <h2 id="detailName">Machine</h2><div id="detailInfo" class="small"></div>
+   <h2 id="detailName">Machine</h2>
+   <div id="detailInfo" class="small"></div>
 
    <div class="maintenance-selector">
     <label>Choisir le type d'entretien</label>
@@ -181,19 +185,27 @@ button:disabled{opacity:.4;cursor:not-allowed}
      <button type="button" class="freq-btn" data-freq="Semestrielle">Semestrielle</button>
      <button type="button" class="freq-btn" data-freq="Annuelle">Annuelle</button>
     </div>
-    <div id="selectedMaintenanceInfo" class="selected-freq-banner">Aucun entretien sélectionné (affichage de tout l'historique de la machine).</div>
+    <div id="selectedMaintenanceInfo" class="selected-freq-banner">Aucun entretien sélectionné.</div>
    </div>
 
-   <div class="card"><h2>Historique des interventions</h2><div id="history" class="small">Chargement de l'historique...</div></div>
+   <div id="taskProgram"></div>
+
+   <div class="card">
+    <h2>Historique des interventions</h2>
+    <div id="history" class="small">Chargement de l'historique...</div>
+   </div>
   </div>
  </section>
+
  <footer class="app-footer"><span>By Bengana</span></footer>
 </main>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,collection,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+ getFirestore,doc,getDoc,collection,getDocs,addDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyAxdLwy1A-p5_qdY7OeinTQ0-_0xpuy0PE",
@@ -203,72 +215,247 @@ const firebaseConfig={
  messagingSenderId:"227031997957",
  appId:"1:227031997957:web:435f5beb84cf4a0921866c"
 };
-const firebaseApp=initializeApp(firebaseConfig),auth=getAuth(firebaseApp),db=getFirestore(firebaseApp);
+
+const firebaseApp=initializeApp(firebaseConfig);
+const auth=getAuth(firebaseApp);
+const db=getFirestore(firebaseApp);
 const $=id=>document.getElementById(id);
 
-function openDrawer(){$("appDrawer").classList.remove("hidden");$("drawerBackdrop").classList.remove("hidden");$("menuButton").setAttribute("aria-expanded","true")}
-function closeDrawer(){$("appDrawer").classList.add("hidden");$("drawerBackdrop").classList.add("hidden");$("menuButton").setAttribute("aria-expanded","false")}
-$("menuButton").onclick=openDrawer;$("closeDrawerBtn").onclick=closeDrawer;$("drawerBackdrop").onclick=closeDrawer;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();$("notificationPanel").classList.add("hidden");$("notificationButton").setAttribute("aria-expanded","false")}});
+/* PROGRAMME RCE / USE : 41 TACHES */
+const RCE_USE_TASKS={
+ Mensuelle:[
+  {id:"M01",name:"Vérifier l'état et le bon fonctionnement du système coupe (poulie, roulement, raccord de graissage, circuit de graisse)"},
+  {id:"M02",name:"Nettoyer et graisser l'arbre à cardan relié à RD"},
+  {id:"M03",name:"Nettoyer et graisser l'arbre à cardan Jacquard"},
+  {id:"M04",name:"Nettoyer et graisser les pignons des rouleaux tireurs"},
+  {id:"M05",name:"Nettoyer et graisser la glissière et les articulations de levier ciseaux"},
+  {id:"M06",name:"Remplir la pompe du SGC et assurer la lubrification des lances"},
+  {id:"M07",name:"Nettoyer le climatiseur CHILLER et les armoires électriques"},
+  {id:"M08",name:"Nettoyer l'armoire électrique de l'éclairage machine"},
+  {id:"M09",name:"Nettoyer le moteur principal"},
+  {id:"M10",name:"Vérifier l'état des poulies et de la corde"},
+  {id:"M11",name:"Vérifier les fuites ainsi que le niveau d'huile des carters et de graisse"},
+  {id:"M12",name:"Vérifier le jeu de la roue dentée de la lance"},
+  {id:"M13",name:"Vérifier la circulation d'air à travers les orifices de la roue dentée"},
+  {id:"M14",name:"Appliquer quelques gouttes d'huile au niveau des lattes de lancette"},
+  {id:"M15",name:"Vérifier les embouts Jacquard à l'aide du gabarit"},
+  {id:"M16",name:"Nettoyer le mécanisme de lisière à l'air comprimé"},
+  {id:"M17",name:"Nettoyer les cartes du mécanisme Jacquard"},
+  {id:"M18",name:"Graisser le support guide (plastique) des couteaux Jacquard avec de la graisse Molykote blanche"},
+  {id:"M19",name:"Déposer les filtres Jacquard de leurs supports et les souffler à l'air comprimé de l'intérieur vers l'extérieur"}
+ ],
+ Trimestrielle:[
+  {id:"T01",name:"Nettoyer et graisser les guides des griffes Jacquard avec de la graisse MOLYKOTE blanche"},
+  {id:"T02",name:"Nettoyer et graisser le moteur principal"}
+ ],
+ Semestrielle:[
+  {id:"S01",name:"Nettoyer et graisser les leviers de mouvement des cadres 4 points (pour RCE-USE 4m) et 5 points (pour RCE 5m)"},
+  {id:"S02",name:"Nettoyer le filtre d'aspiration d'huile"},
+  {id:"S03",name:"Vérifier le serrage général des boulons"}
+ ],
+ Annuelle:[
+  {id:"A01",name:"Nettoyer et graisser les paliers des rouleaux à picots",spec:"2 points"},
+  {id:"A02",name:"Nettoyer et graisser les paliers des rouleaux tireurs du tapis"},
+  {id:"A03",name:"Nettoyer et graisser les paliers des axes du fond"},
+  {id:"A04",name:"Nettoyer et graisser les paliers des axes d'ensouple",spec:"Niveau bas : 2 points / niveau supérieur : spécification à confirmer"},
+  {id:"A05",name:"Nettoyer et graisser les leviers des cadres de chaîne"},
+  {id:"A06",name:"Effectuer la vidange du carter des lances droite"},
+  {id:"A07",name:"Effectuer la vidange de tous les carters du peigne"},
+  {id:"A08",name:"Effectuer la vidange des réducteurs moteurs des ensouples"},
+  {id:"A09",name:"Effectuer la vidange du carter des lances gauche"},
+  {id:"A10",name:"Effectuer la vidange du carter régulateur de duite et nettoyer son filtre"},
+  {id:"A11",name:"Effectuer la vidange du réducteur moteur du régulateur de duite",spec:"1,9 litre"},
+  {id:"A12",name:"Effectuer la vidange du carter d'entraînement Jacquard"},
+  {id:"A13",name:"Effectuer la vidange du carter renvoi d'angle Jacquard",spec:"6,5 litres"},
+  {id:"A14",name:"Effectuer la vidange du carter de recherche de duite"},
+  {id:"A15",name:"Effectuer la vidange du carter d'ouvre-pince",spec:"0,3 litre"},
+  {id:"A16",name:"Nettoyer les détecteurs de circulation d'huile (débitmètres)"},
+  {id:"A17",name:"Nettoyer le filtre à huile principal"}
+ ]
+};
 
-let currentRole=null,profileReady=false,currentMachine=null,selectedFrequency=null;
-let cachedMachines=[],cachedHistory=[];
-let notificationItems=[],notificationReadIds=new Set();
-function notificationStorageKey(){return "hbplus_notifications_read_"+(auth.currentUser?.uid||"anonymous")}
-function loadReadNotifications(){try{notificationReadIds=new Set(JSON.parse(localStorage.getItem(notificationStorageKey())||"[]"))}catch{notificationReadIds=new Set()}}
-function saveReadNotifications(){try{localStorage.setItem(notificationStorageKey(),JSON.stringify([...notificationReadIds]))}catch{}}
+const RCE_MACHINE_CODES=["M01","M02","M14","M15","M16","M17","M69"];
 
+let currentRole=null;
+let profileReady=false;
+let currentMachine=null;
+let selectedFrequency=null;
+let currentTechnician="Technicien";
+let cachedMachines=[];
+let cachedHistory=[];
+let notificationItems=[];
+let notificationReadIds=new Set();
+let savingTasks=new Set();
+
+function getMachineCode(machine){
+ const candidates=[machine?.id,machine?.name,machine?.code,machine?.reference,machine?.machineId];
+ for(const value of candidates){
+  if(!value)continue;
+  const match=String(value).toUpperCase().match(/\bM\d{2}\b/);
+  if(match)return match[0];
+ }
+ return "";
+}
+function isRceMachine(machine){
+ return RCE_MACHINE_CODES.includes(getMachineCode(machine));
+}
+function currentDateISO(){
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function periodKey(frequency,date=new Date()){
+ const year=date.getFullYear();
+ const month=date.getMonth()+1;
+ if(frequency==="Mensuelle")return year+"-"+String(month).padStart(2,"0");
+ if(frequency==="Trimestrielle")return year+"-T"+Math.ceil(month/3);
+ if(frequency==="Semestrielle")return year+"-S"+(month<=6?1:2);
+ if(frequency==="Annuelle")return String(year);
+ return "";
+}
 function dateLabel(iso){
  if(!iso)return "Non définie";
  const [y,m,d]=iso.split("-").map(Number);
  return new Date(y,m-1,d).toLocaleDateString("fr-FR");
 }
+function taskHistoryId(entry){
+ return entry.taskId||"";
+}
+function isTaskCompleted(task,frequency){
+ if(!currentMachine)return false;
+ const code=getMachineCode(currentMachine);
+ const period=periodKey(frequency);
+ return cachedHistory.some(h=>
+  h.machineId===currentMachine.id &&
+  h.taskId===task.id &&
+  h.frequency===frequency &&
+  h.completedPeriod===period &&
+  (!h.machineCode||h.machineCode===code)
+ );
+}
+function completedCount(frequency){
+ return RCE_USE_TASKS[frequency].filter(task=>isTaskCompleted(task,frequency)).length;
+}
 
+/* MENU LATERAL */
+function openDrawer(){
+ $("appDrawer").classList.remove("hidden");
+ $("drawerBackdrop").classList.remove("hidden");
+ $("menuButton").setAttribute("aria-expanded","true");
+}
+function closeDrawer(){
+ $("appDrawer").classList.add("hidden");
+ $("drawerBackdrop").classList.add("hidden");
+ $("menuButton").setAttribute("aria-expanded","false");
+}
+$("menuButton").onclick=openDrawer;
+$("closeDrawerBtn").onclick=closeDrawer;
+$("drawerBackdrop").onclick=closeDrawer;
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closeDrawer();
+  $("notificationPanel").classList.add("hidden");
+  $("notificationButton").setAttribute("aria-expanded","false");
+ }
+});
+
+/* NOTIFICATIONS */
+function notificationStorageKey(){
+ return "hbplus_notifications_read_"+(auth.currentUser?.uid||"anonymous");
+}
+function loadReadNotifications(){
+ try{
+  notificationReadIds=new Set(JSON.parse(localStorage.getItem(notificationStorageKey())||"[]"));
+ }catch{
+  notificationReadIds=new Set();
+ }
+}
+function saveReadNotifications(){
+ try{
+  localStorage.setItem(notificationStorageKey(),JSON.stringify([...notificationReadIds]));
+ }catch{}
+}
 function buildNotifications(){
  const items=[];
- const add=(id,title,detail,kind)=>items.push({id,title,detail,kind});
- for(const h of [...cachedHistory].sort((a,b)=>(b.completedDate||"").localeCompare(a.completedDate||"")).slice(0,5)){
+ const add=(id,title,detail)=>items.push({id,title,detail});
+
+ for(const h of [...cachedHistory]
+  .sort((a,b)=>(b.completedDate||"").localeCompare(a.completedDate||""))
+  .slice(0,5)){
   const hid=h.id||h.taskId+"_"+h.completedDate;
-  add("history_"+hid,"Entretien validé",(h.machineName||h.machineId||"Machine")+" • "+(h.task||"Intervention")+" • "+dateLabel(h.completedDate),"success");
+  add("history_"+hid,"Entretien validé",
+   (h.machineName||h.machineId||"Machine")+" • "+(h.task||"Intervention")+" • "+dateLabel(h.completedDate));
  }
+
  notificationItems=items;
  const unread=items.filter(x=>!notificationReadIds.has(x.id));
- const badge=$("notificationCount");badge.textContent=unread.length>99?"99+":String(unread.length);badge.classList.toggle("hidden",unread.length===0);
- const list=$("notificationList");list.textContent="";
- if(!items.length){list.className="notification-empty";list.textContent="Aucune notification pour le moment.";}
- else{list.className="";items.forEach(item=>{const row=document.createElement("div");row.className="notification-item";const title=document.createElement("strong");title.textContent=(notificationReadIds.has(item.id)?"":"● ")+item.title;const detail=document.createElement("span");detail.textContent=item.detail;row.append(title,detail);list.append(row)})}
-}
-function markAllNotificationsRead(){notificationItems.forEach(x=>notificationReadIds.add(x.id));saveReadNotifications();buildNotifications()}
-function toggleNotificationPanel(){const panel=$("notificationPanel"),opening=panel.classList.contains("hidden");panel.classList.toggle("hidden",!opening);$("notificationButton").setAttribute("aria-expanded",String(opening));if(opening)buildNotifications()}
-$("notificationButton").onclick=toggleNotificationPanel;
-$("markNotificationsRead").onclick=markAllNotificationsRead;
-document.addEventListener("click",e=>{if(!e.target.closest(".bell-wrap")){$("notificationPanel").classList.add("hidden");$("notificationButton").setAttribute("aria-expanded","false")}});
+ const badge=$("notificationCount");
+ badge.textContent=unread.length>99?"99+":String(unread.length);
+ badge.classList.toggle("hidden",unread.length===0);
 
-function updateFrequencyButtonsUI(){
- const buttons=document.querySelectorAll("#maintenanceButtons .freq-btn");
- buttons.forEach(btn=>{
-  const isActive=btn.dataset.freq===selectedFrequency;
-  btn.classList.toggle("active",isActive);
-  btn.setAttribute("aria-pressed",String(isActive));
- });
-
- const info=$("selectedMaintenanceInfo");
- if(selectedFrequency){
-  info.textContent="Entretien sélectionné : "+selectedFrequency+" (cliquer à nouveau sur le bouton pour tout afficher).";
+ const list=$("notificationList");
+ list.textContent="";
+ if(!items.length){
+  list.className="notification-empty";
+  list.textContent="Aucune notification pour le moment.";
  }else{
-  info.textContent="Aucun entretien sélectionné (affichage de tout l'historique de la machine).";
+  list.className="";
+  items.forEach(item=>{
+   const row=document.createElement("div");
+   row.className="notification-item";
+   const title=document.createElement("strong");
+   title.textContent=(notificationReadIds.has(item.id)?"":"● ")+item.title;
+   const detail=document.createElement("span");
+   detail.textContent=item.detail;
+   row.append(title,detail);
+   list.append(row);
+  });
  }
 }
+function markAllNotificationsRead(){
+ notificationItems.forEach(x=>notificationReadIds.add(x.id));
+ saveReadNotifications();
+ buildNotifications();
+}
+function toggleNotificationPanel(){
+ const panel=$("notificationPanel");
+ const opening=panel.classList.contains("hidden");
+ panel.classList.toggle("hidden",!opening);
+ $("notificationButton").setAttribute("aria-expanded",String(opening));
+ if(opening)buildNotifications();
+}
+$("notificationButton").onclick=toggleNotificationPanel;
+$("markNotificationsRead").onclick=markAllNotificationsRead;
 
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".bell-wrap")){
+  $("notificationPanel").classList.add("hidden");
+  $("notificationButton").setAttribute("aria-expanded","false");
+ }
+});
+
+/* FILTRES */
+function updateFrequencyButtonsUI(){
+ document.querySelectorAll("#maintenanceButtons .freq-btn").forEach(btn=>{
+  const active=btn.dataset.freq===selectedFrequency;
+  btn.classList.toggle("active",active);
+  btn.setAttribute("aria-pressed",String(active));
+ });
+ $("selectedMaintenanceInfo").textContent=selectedFrequency
+  ?"Entretien sélectionné : "+selectedFrequency+" (cliquer à nouveau pour tout afficher)."
+  :"Aucun entretien sélectionné (affichage de toutes les fréquences).";
+}
 document.querySelectorAll("#maintenanceButtons .freq-btn").forEach(btn=>{
  btn.onclick=()=>{
   const freq=btn.dataset.freq;
   selectedFrequency=selectedFrequency===freq?null:freq;
   updateFrequencyButtonsUI();
+  renderTaskProgram();
   renderHistory();
  };
 });
 
+/* NAVIGATION */
 function openMachinesView(){
  currentMachine=null;
  selectedFrequency=null;
@@ -278,7 +465,6 @@ function openMachinesView(){
  renderMachinePark(cachedMachines);
  window.scrollTo(0,0);
 }
-
 function openDashboardView(){
  currentMachine=null;
  selectedFrequency=null;
@@ -288,7 +474,6 @@ function openDashboardView(){
  renderDashboard(cachedMachines,cachedHistory);
  window.scrollTo(0,0);
 }
-
 $("openMachinesBtn").onclick=openMachinesView;
 $("closeMachinesBtn").onclick=openDashboardView;
 $("backBtn").onclick=openDashboardView;
@@ -301,9 +486,9 @@ $("loginBtn").onclick=async()=>{
   $("loginMsg").textContent="Erreur : "+e.message;
  }
 };
-
 $("logoutBtn").onclick=()=>signOut(auth);
 
+/* AUTHENTIFICATION */
 onAuthStateChanged(auth,async user=>{
  if(!user){
   closeDrawer();
@@ -338,10 +523,20 @@ onAuthStateChanged(auth,async user=>{
   currentRole=profile.role;
   profileReady=profile.active===true;
 
+  currentTechnician=
+   profile.name||
+   profile.fullName||
+   profile.displayName||
+   profile.nom||
+   user.displayName||
+   user.email||
+   "Technicien";
+
   $("profile").textContent=
    "E-mail : "+(user.email||"")+
    "\nRôle : "+currentRole+
-   "\nCompte actif : "+profile.active;
+   "\nCompte actif : "+profile.active+
+   "\nTechnicien : "+currentTechnician;
 
   if(!profileReady){
    $("dashboardStats").textContent="Compte inactif.";
@@ -354,6 +549,7 @@ onAuthStateChanged(auth,async user=>{
  }
 });
 
+/* CHARGEMENT FIREBASE */
 async function loadMachines(){
  $("dashboardStats").textContent="Chargement des indicateurs...";
 
@@ -373,13 +569,12 @@ async function loadMachines(){
  buildNotifications();
 }
 
+/* LISTE DES MACHINES */
 function renderMachinePark(machines){
  const container=$("dashboardMachines");
- if(!container)return;
  container.textContent="";
 
- const count=$("machineParkCount");
- if(count)count.textContent=machines.length+" machine(s) disponible(s)";
+ $("machineParkCount").textContent=machines.length+" machine(s) disponible(s)";
 
  if(!machines.length){
   container.textContent="Aucune machine trouvée.";
@@ -395,37 +590,34 @@ function renderMachinePark(machines){
   title.textContent=machine.name||machine.id;
 
   const description=document.createElement("span");
-  description.textContent=machine.description||"Toucher pour ouvrir la fiche machine";
+  description.textContent=machine.description||(
+   isRceMachine(machine)?"Programme préventif RCE / USE":"Toucher pour ouvrir la fiche machine"
+  );
 
   button.append(title,description);
   button.onclick=e=>{
    e.stopPropagation();
    openMachine(machine);
   };
-
   container.append(button);
  });
 }
 
-function showDashboardDetails(key,label,history){
+/* TABLEAU DE BORD */
+function showDashboardDetails(label,history){
  const panel=$("dashboardDetails");
- if(!panel)return;
-
  panel.classList.remove("hidden");
  panel.textContent="";
 
  const head=document.createElement("div");
  head.className="machine-park-head";
-
  const title=document.createElement("h3");
  title.textContent=label+" ("+history.length+")";
-
  const closeBtn=document.createElement("button");
  closeBtn.type="button";
  closeBtn.className="gray";
  closeBtn.textContent="Masquer";
  closeBtn.onclick=()=>panel.classList.add("hidden");
-
  head.append(title,closeBtn);
  panel.append(head);
 
@@ -440,13 +632,10 @@ function showDashboardDetails(key,label,history){
  history.slice(0,30).forEach(h=>{
   const row=document.createElement("div");
   row.className="recent-row";
-
   const strong=document.createElement("strong");
   strong.textContent=(h.machineName||h.machineId)+" — "+(h.task||"Intervention");
-
   const span=document.createElement("span");
   span.textContent="Validée le "+dateLabel(h.completedDate);
-
   row.append(strong,span);
   panel.append(row);
  });
@@ -454,9 +643,8 @@ function showDashboardDetails(key,label,history){
 
 function renderSideSummaries(){
  const recentEl=$("recentActivity");
- if(!recentEl)return;
-
  recentEl.textContent="";
+
  const latest=[...cachedHistory]
   .sort((a,b)=>(b.completedDate||"").localeCompare(a.completedDate||""))
   .slice(0,6);
@@ -469,13 +657,12 @@ function renderSideSummaries(){
  latest.forEach(h=>{
   const row=document.createElement("div");
   row.className="recent-row";
-
   const strong=document.createElement("strong");
   strong.textContent=(h.machineName||h.machineId)+" • "+(h.task||"Intervention");
-
   const span=document.createElement("span");
-  span.textContent="Validée le "+dateLabel(h.completedDate)+(h.frequency?" ("+h.frequency+")":"");
-
+  span.textContent="Validée le "+dateLabel(h.completedDate)+
+   (h.frequency?" ("+h.frequency+")":"")+
+   (h.technician?" • "+h.technician:"");
   row.append(strong,span);
   recentEl.append(row);
  });
@@ -488,35 +675,29 @@ function renderDashboard(machines,history){
  ];
 
  $("dashboardStats").textContent="";
-
  stats.forEach(item=>{
   const box=document.createElement("button");
   box.type="button";
   box.className="stat-box interactive";
-
   const number=document.createElement("div");
   number.className="stat-number";
   number.textContent=item.number;
-
   const label=document.createElement("div");
   label.className="stat-label";
   label.textContent=item.label;
-
   box.append(number,label);
-
-  if(item.key==="machines"){
-   box.onclick=openMachinesView;
-  }else{
-   box.onclick=()=>showDashboardDetails(item.key,item.label,history);
-  }
-
+  box.onclick=item.key==="machines"
+   ?openMachinesView
+   :()=>showDashboardDetails(item.label,history);
   $("dashboardStats").append(box);
  });
 
  $("globalProgressBar").style.width="0%";
- $("globalProgressText").textContent="Aucune tâche d'entretien configurée.";
+ $("globalProgressText").textContent=
+  "Programme RCE / USE configuré : 41 tâches par machine.";
 }
 
+/* OUVERTURE D'UNE MACHINE */
 function openMachine(machine){
  currentMachine=machine;
  selectedFrequency=null;
@@ -526,14 +707,205 @@ function openMachine(machine){
  $("machineDetail").classList.remove("hidden");
 
  $("detailName").textContent=machine.name||machine.id;
- $("detailInfo").textContent="Référence : "+machine.id;
+ const code=getMachineCode(machine);
+ $("detailInfo").textContent="Référence : "+machine.id+
+  (code?" • Code machine : "+code:"");
 
  updateFrequencyButtonsUI();
+ renderTaskProgram();
  renderHistory();
  window.scrollTo(0,0);
 }
 
-async function renderHistory(){
+/* AFFICHAGE DES TACHES */
+function renderTaskProgram(){
+ const container=$("taskProgram");
+ container.textContent="";
+
+ if(!currentMachine)return;
+
+ if(!isRceMachine(currentMachine)){
+  const info=document.createElement("div");
+  info.className="task-section";
+  info.textContent="Aucun programme RCE / USE attribué à cette machine.";
+  container.append(info);
+  return;
+ }
+
+ const frequencies=selectedFrequency
+  ?[selectedFrequency]
+  :["Mensuelle","Trimestrielle","Semestrielle","Annuelle"];
+
+ let total=0;
+ let done=0;
+
+ frequencies.forEach(frequency=>{
+  const tasks=RCE_USE_TASKS[frequency];
+  if(!tasks)return;
+
+  const section=document.createElement("section");
+  section.className="task-section";
+
+  const title=document.createElement("h3");
+  title.textContent="Maintenance préventive "+frequency.toLowerCase();
+
+  const info=document.createElement("div");
+  info.className="task-section-info";
+  info.textContent="Programme : TO DO LIST "+frequency.toUpperCase()+
+   " MÉTIER RCE - USE";
+
+  const progress=document.createElement("div");
+  progress.className="task-progress";
+
+  const countDone=completedCount(frequency);
+  progress.textContent=countDone+" / "+tasks.length+" tâches réalisées pour cette période";
+
+  section.append(title,info,progress);
+
+  tasks.forEach((task,index)=>{
+   total++;
+   const completed=isTaskCompleted(task,frequency);
+   if(completed)done++;
+
+   const row=document.createElement("div");
+   row.className="task-row"+(completed?" completed":"");
+
+   const checkbox=document.createElement("input");
+   checkbox.type="checkbox";
+   checkbox.className="task-check";
+   checkbox.checked=completed;
+
+   const saveKey=currentMachine.id+"_"+frequency+"_"+task.id;
+   checkbox.disabled=completed||savingTasks.has(saveKey);
+
+   const content=document.createElement("div");
+   content.className="task-content";
+
+   const number=document.createElement("div");
+   number.className="task-number";
+   number.textContent="TÂCHE "+String(index+1).padStart(2,"0");
+
+   const name=document.createElement("div");
+   name.className="task-name";
+   name.textContent=task.name;
+
+   content.append(number,name);
+
+   if(task.spec){
+    const spec=document.createElement("div");
+    spec.className="task-spec";
+    spec.textContent="Spécification : "+task.spec;
+    content.append(spec);
+   }
+
+   if(completed){
+    const doneLabel=document.createElement("div");
+    doneLabel.className="task-done";
+    const record=cachedHistory.find(h=>
+     h.machineId===currentMachine.id&&
+     h.taskId===task.id&&
+     h.frequency===frequency&&
+     h.completedPeriod===periodKey(frequency)
+    );
+    doneLabel.textContent="✓ Réalisée le "+
+     dateLabel(record?.completedDate)+
+     (record?.technician?" par "+record.technician:"");
+    content.append(doneLabel);
+   }
+
+   checkbox.onchange=async()=>{
+    if(!checkbox.checked)return;
+    checkbox.disabled=true;
+    await saveTaskCompletion(task,frequency,checkbox,row);
+   };
+
+   row.append(checkbox,content);
+   section.append(row);
+  });
+
+  container.append(section);
+ });
+
+ if(!total){
+  container.textContent="Aucune tâche disponible pour cette fréquence.";
+ }
+}
+
+/* ENREGISTREMENT D'UNE TÂCHE DANS FIREBASE */
+async function saveTaskCompletion(task,frequency,checkbox,row){
+ if(!currentMachine||!auth.currentUser){
+  checkbox.checked=false;
+  checkbox.disabled=false;
+  alert("Session utilisateur introuvable. Reconnectez-vous.");
+  return;
+ }
+
+ const machine=currentMachine;
+ const machineCode=getMachineCode(machine);
+ const period=periodKey(frequency);
+ const saveKey=machine.id+"_"+frequency+"_"+task.id;
+
+ if(savingTasks.has(saveKey)){
+  checkbox.checked=false;
+  checkbox.disabled=false;
+  return;
+ }
+
+ if(isTaskCompleted(task,frequency)){
+  checkbox.checked=true;
+  checkbox.disabled=true;
+  return;
+ }
+
+ savingTasks.add(saveKey);
+ const originalLabel=task.name;
+
+ try{
+  const completedDate=currentDateISO();
+
+  const record={
+   machineId:machine.id,
+   machineCode:machineCode,
+   machineName:machine.name||machine.id,
+   taskId:task.id,
+   task:originalLabel,
+   frequency:frequency,
+   completedDate:completedDate,
+   completedPeriod:period,
+   technician:currentTechnician,
+   technicianUid:auth.currentUser.uid,
+   createdAt:serverTimestamp()
+  };
+
+  const docRef=await addDoc(collection(db,"maintenance_history"),record);
+
+  cachedHistory.push({
+   id:docRef.id,
+   ...record,
+   createdAt:null
+  });
+
+  checkbox.checked=true;
+  checkbox.disabled=true;
+
+  renderTaskProgram();
+  renderHistory();
+  renderSideSummaries();
+  buildNotifications();
+ }catch(error){
+  checkbox.checked=false;
+  checkbox.disabled=false;
+  console.error("Erreur d'enregistrement de la tâche :",error);
+  alert("Impossible d'enregistrer cette tâche dans Firebase.\n\n"+
+   "Détail : "+error.message+
+   "\n\nVérifie les règles Firestore et les autorisations du compte.");
+ }finally{
+  savingTasks.delete(saveKey);
+ }
+}
+
+/* HISTORIQUE */
+function renderHistory(){
  if(!currentMachine)return;
 
  $("history").textContent="Chargement de l'historique...";
@@ -559,7 +931,6 @@ async function renderHistory(){
  const summary=document.createElement("div");
  summary.className="small";
  summary.textContent="Nombre d'interventions affichées : "+entries.length;
-
  $("history").append(summary);
 
  entries.slice(0,100).forEach(item=>{
@@ -577,7 +948,11 @@ async function renderHistory(){
   completed.className="small";
   completed.textContent="Date : "+dateLabel(item.completedDate);
 
-  card.append(task,freq,completed);
+  const technician=document.createElement("div");
+  technician.className="small";
+  technician.textContent="Technicien : "+(item.technician||"Non renseigné");
+
+  card.append(task,freq,completed,technician);
   $("history").append(card);
  });
 }
